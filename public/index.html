@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Master Studio — Teman Wanita AI</title>
+
+  <script>
+    const GA_ID = "__GA_MEASUREMENT_ID__";
+    const CHARACTERS = __CHARACTERS_JSON__;
+
+    if (GA_ID && !GA_ID.startsWith("__")) {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+      document.head.appendChild(s);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", GA_ID);
+    }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f1117;
+      color: #f3f4f6;
+      padding: 24px 16px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: #181b24;
+      border: 1px solid #2a2f3d;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: #2b2240;
+      color: #c4b5fd;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    p {
+      margin: 0;
+      color: #cbd5e1;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #181b24;
+      border: 1px solid #2a2f3d;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .char-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 6px 0 4px;
+    }
+    .workflow {
+      font-size: 12px;
+      color: #93c5fd;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .cta {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      background: #7c3aed;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 14px;
+      border-radius: 9px;
+    }
+    .cta:hover {
+      background: #6d28d9;
+    }
+    .footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #2a2f3d;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">Admin Master Studio • 18+</span>
+      <h1>Teman Wanita AI &amp; Gerak Kerja Terarah</h1>
+      <p>Pilih watak mengikut gaya perbualan dan aliran gerak kerja yang diinginkan sebelum meneruskan ke Candy AI.</p>
+    </section>
+
+    <section id="char-grid" class="grid"></section>
+
+    <footer class="footer">
+      <strong>Penafian:</strong> Khusus untuk pengguna berumur 18 tahun ke atas sahaja. Pautan ini ialah pautan affiliate; kami mungkin menerima komisen tanpa kos tambahan kepada anda.
+    </footer>
+  </div>
+
+  <script>
+    const grid = document.getElementById("char-grid");
+    const list = Array.isArray(CHARACTERS) ? CHARACTERS : [];
+
+    list.forEach((c) => {
+      const el = document.createElement("article");
+      el.className = "card";
+      el.innerHTML = `
+        <div>
+          <span class="badge">${c.badge || "18+"}</span>
+          <div class="char-name">${c.name}</div>
+          <div class="workflow">Gerak Kerja: ${c.workflow || "-"}</div>
+          <p>${c.description || ""}</p>
+        </div>
+        <a class="cta" data-sub="${c.sub_id}" href="/go?sub=${encodeURIComponent(c.sub_id)}">
+          Pilih ${c.name} ➔
+        </a>
+      `;
+      grid.appendChild(el);
+    });
+
+    if (typeof window.gtag === "function" && GA_ID && !GA_ID.startsWith("__")) {
+      window.gtag("get", GA_ID, "client_id", (cid) => {
+        if (!cid) return;
+        document.querySelectorAll("a.cta[data-sub]").forEach((link) => {
+          const sub = link.getAttribute("data-sub");
+          link.href = "/go?sub=" + encodeURIComponent(sub) + "&cid=" + encodeURIComponent(cid);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "aira",
+    "name": "Aira",
+    "badge": "Onboarding • 18+",
+    "workflow": "Panduan Mula & Sokongan",
+    "description": "Membantu pengguna baru memahami cara memulakan perbualan dan memilih tetapan asas dengan jelas.",
+    "sub_id": "adm_aira_onboarding"
+  },
+  {
+    "id": "chloe",
+    "name": "Chloe",
+    "badge": "Kempen • 18+",
+    "workflow": "Trafik Kempen & Hiburan",
+    "description": "Gaya perbualan pantas dan mesra untuk kempen promosi serta tarikan pelawat baharu.",
+    "sub_id": "adm_chloe_campaign"
+  },
+  {
+    "id": "elena",
+    "name": "Elena",
+    "badge": "Analitik • 18+",
+    "workflow": "Ulasan & Perbandingan",
+    "description": "Fokus kepada perincian ciri, perbandingan gaya, dan pemilihan pengalaman yang lebih mendalam.",
+    "sub_id": "adm_elena_review"
+  },
+  {
+    "id": "maya",
+    "name": "Maya",
+    "badge": "Kreatif • 18+",
+    "workflow": "Senario & Penyesuaian Watak",
+    "description": "Menekankan kreativiti watak, latar cerita, dan penyesuaian mengikut minat pengguna.",
+    "sub_id": "adm_maya_creative"
+  },
+  {
+    "id": "zara",
+    "name": "Zara",
+    "badge": "Tindakan • 18+",
+    "workflow": "Akses Pantas",
+    "description": "Pendekatan terus terang dan pantas untuk pengguna yang sudah tahu apa yang mereka mahukan.",
+    "sub_id": "adm_zara_direct"
+  }
+]

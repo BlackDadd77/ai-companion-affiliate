@@ -1,0 +1,16 @@
+node_modules/
+.env
+clicks.log
+admin_click_summary.json
+server.log
+ams_health.log
+ams_health_status.json
+.env
+clicks.log
+server.log
+health_runner.log
+ams_health.log
+ams_health_status.json
+admin_click_summary.json
+ams_health.log
+ams_health_status.json
