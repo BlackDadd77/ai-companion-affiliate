@@ -1,4 +1,5 @@
 require('dotenv').config();
+const { createCandyApiRouter } = require("./routes/candyApiRoutes");
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -173,6 +174,10 @@ app.get('/go', async (req, res) => {
 });
 
 app.use(express.static(path.join(__dirname, 'public')));
+
+
+app.use(express.json({ limit: "16kb" }));
+app.use(createCandyApiRouter());
 
 app.listen(PORT, HOST, () => {
   console.log(`Server Admin Master Studio aktif di http://${HOST}:${PORT}`);
