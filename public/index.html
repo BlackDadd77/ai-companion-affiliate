@@ -24,138 +24,171 @@
   </script>
 
   <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181b24;
+      --border: #2a2f3d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f1117;
-      color: #f3f4f6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
       padding: 24px 16px;
     }
     .wrap {
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
     }
     .hero {
-      background: #181b24;
-      border: 1px solid #2a2f3d;
-      border-radius: 16px;
-      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
       margin-bottom: 20px;
     }
-    .badge {
-      display: inline-block;
-      background: #2b2240;
-      color: #c4b5fd;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
+    .hero h1 {
       margin: 0 0 8px;
-      font-size: 24px;
+      font-size: 1.4rem;
     }
-    p {
-      margin: 0;
-      color: #cbd5e1;
-      line-height: 1.55;
-      font-size: 14px;
+    .hero p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 14px;
     }
     .card {
-      background: #181b24;
-      border: 1px solid #2a2f3d;
-      border-radius: 14px;
-      padding: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 12px;
     }
-    .char-name {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 6px 0 4px;
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #c7d2fe;
+      margin-bottom: 8px;
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
     }
     .workflow {
-      font-size: 12px;
-      color: #93c5fd;
+      font-size: 0.82rem;
+      color: #a5b4fc;
       margin-bottom: 8px;
-      font-weight: 600;
     }
-    .cta {
-      display: block;
-      text-align: center;
-      margin-top: 16px;
-      background: #7c3aed;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 11px 14px;
-      border-radius: 9px;
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
-    .cta:hover {
-      background: #6d28d9;
-    }
-    .footer {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid #2a2f3d;
-      font-size: 12px;
-      color: #94a3b8;
+    .meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      word-break: break-all;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <section class="hero">
-      <span class="badge">Admin Master Studio • 18+</span>
-      <h1>Teman Wanita AI &amp; Gerak Kerja Terarah</h1>
-      <p>Pilih watak mengikut gaya perbualan dan aliran gerak kerja yang diinginkan sebelum meneruskan ke Candy AI.</p>
+      <h1>Admin Master Studio — Teman Wanita AI</h1>
+      <p>Pilih watak atau aliran kerja di bawah untuk membuka pautan rujukan dengan penjejakan <code>sub_id</code> dan analitik.</p>
+      <div class="toolbar">
+        <a class="btn" href="/go?sub=adm_default">Akses Lalai (adm_default)</a>
+        <a class="btn btn-ghost" href="/api/characters">Semak JSON Watak</a>
+        <a class="btn btn-ghost" href="/health">Status Pelayan</a>
+      </div>
     </section>
 
     <section id="char-grid" class="grid"></section>
-
-    <footer class="footer">
-      <strong>Penafian:</strong> Khusus untuk pengguna berumur 18 tahun ke atas sahaja. Pautan ini ialah pautan affiliate; kami mungkin menerima komisen tanpa kos tambahan kepada anda.
-    </footer>
   </div>
 
   <script>
-    const grid = document.getElementById("char-grid");
-    const list = Array.isArray(CHARACTERS) ? CHARACTERS : [];
+    (function renderCharacters() {
+      const container = document.getElementById("char-grid");
+      const list = Array.isArray(CHARACTERS) ? CHARACTERS : [];
 
-    list.forEach((c) => {
-      const el = document.createElement("article");
-      el.className = "card";
-      el.innerHTML = `
-        <div>
-          <span class="badge">${c.badge || "18+"}</span>
-          <div class="char-name">${c.name}</div>
-          <div class="workflow">Gerak Kerja: ${c.workflow || "-"}</div>
-          <p>${c.description || ""}</p>
-        </div>
-        <a class="cta" data-sub="${c.sub_id}" href="/go?sub=${encodeURIComponent(c.sub_id)}">
-          Pilih ${c.name} ➔
-        </a>
-      `;
-      grid.appendChild(el);
-    });
+      if (!list.length) {
+        container.innerHTML = '<div class="card"><p class="desc">Tiada data watak ditemui.</p></div>';
+        return;
+      }
 
-    if (typeof window.gtag === "function" && GA_ID && !GA_ID.startsWith("__")) {
-      window.gtag("get", GA_ID, "client_id", (cid) => {
-        if (!cid) return;
-        document.querySelectorAll("a.cta[data-sub]").forEach((link) => {
-          const sub = link.getAttribute("data-sub");
-          link.href = "/go?sub=" + encodeURIComponent(sub) + "&cid=" + encodeURIComponent(cid);
-        });
+      list.forEach((item) => {
+        const subId = encodeURIComponent(item.sub_id || "adm_default");
+        const goUrl = `/go?sub=${subId}`;
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <span class="badge">${item.badge || "18+"}</span>
+            <h2>${item.name || item.id || "Watak"}</h2>
+            <div class="workflow">${item.workflow || ""}</div>
+            <p class="desc">${item.description || ""}</p>
+          </div>
+          <div>
+            <div class="meta">sub_id: <code>${item.sub_id || "adm_default"}</code></div>
+            <div style="margin-top:10px;">
+              <a class="btn" href="${goUrl}">Mulakan — ${item.name || "Lanjut"}</a>
+            </div>
+          </div>
+        `;
+
+        const link = card.querySelector("a.btn");
+        if (link && typeof window.gtag === "function") {
+          link.addEventListener("click", () => {
+            window.gtag("event", "select_character", {
+              character_id: item.id || "",
+              character_name: item.name || "",
+              sub_id: item.sub_id || "adm_default"
+            });
+          });
+        }
+
+        container.appendChild(card);
       });
-    }
+    })();
   </script>
 </body>
 </html>

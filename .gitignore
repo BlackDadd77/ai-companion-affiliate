@@ -14,3 +14,7 @@ ams_health_status.json
 admin_click_summary.json
 ams_health.log
 ams_health_status.json
+__pycache__/
+*.pyc
+*.bak
+uvicorn.log
